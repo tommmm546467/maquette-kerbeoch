@@ -1,6 +1,7 @@
 /* Kerbeoc'h, V1 : habillage du gabarit du site livré de T'Nature (reset, tokens, style et polices copiés tels quels).
    Trois couleurs prélevées sur ses photos : le bleu de la baie (#2F6AA3, la mer vue du chemin des douaniers),
-   le jaune des ajoncs (#D9AD1B, même photo) et le gravier de ses terrasses (#BCAE96). Neutres : le blanc de la page
+   le vert de ses volets (#1BB266, prélevé sur la façade de la Fusée ; il remplace le jaune d'ajonc, retiré à la demande de Tom le 08/12/2026)
+   et le gravier de ses terrasses (#BCAE96). Neutres : le blanc de la page
    et un noir chaud (#26231D) pour le texte et le pied. Toutes les nuances claires sont ces couleurs mêlées au blanc.
    Titres en Fraunces (la police de son nom sur son site), texte en Lato (celle de son texte courant). Chargée en dernier. */
 
@@ -15,10 +16,10 @@
   --c-sable:color-mix(in srgb,#BCAE96 28%,#FFFFFF);--c-peche:color-mix(in srgb,#BCAE96 38%,#FFFFFF);
   --c-abricot:color-mix(in srgb,#BCAE96 60%,#FFFFFF);--c-terre:#BCAE96;
   --c-rose-poudre:color-mix(in srgb,#2F6AA3 14%,#FFFFFF);--c-rose:color-mix(in srgb,#2F6AA3 55%,#FFFFFF);
-  --c-corail:#D9AD1B;--c-framboise:color-mix(in srgb,#2F6AA3 80%,#000000);
+  --c-corail:#1BB266;--c-framboise:color-mix(in srgb,#2F6AA3 80%,#000000);
   --c-bois-rose:#2F6AA3;--c-bois-rose-sombre:color-mix(in srgb,#2F6AA3 78%,#000000);--c-bois-rose-fond:#2F6AA3;
   --c-terre-texte:color-mix(in srgb,#BCAE96 45%,#26231D);
-  --c-mauve:color-mix(in srgb,#2F6AA3 20%,#FFFFFF);--c-ocre:#D9AD1B;
+  --c-mauve:color-mix(in srgb,#2F6AA3 20%,#FFFFFF);--c-ocre:#1BB266;
   --bordure-douce:rgba(188,174,150,.55);
   --degrade-logo:linear-gradient(100deg,#2F6AA3 0%,color-mix(in srgb,#2F6AA3 45%,#FFFFFF) 55%,#BCAE96 100%);
   --ombre-carte:0 8px 30px rgba(38,35,29,.08);--ombre-survol:0 16px 44px rgba(38,35,29,.14);--ombre-header:0 2px 18px rgba(38,35,29,.09);
@@ -59,14 +60,14 @@ body{font-size:1.0625rem}
 .hero__chevron{left:auto;right:clamp(1rem,4vw,3rem);transform:none;animation:none}
 a.avis-badge{text-decoration:none;color:inherit}
 .avis-badge--carte{position:absolute;z-index:2;top:calc(var(--h-header) + 1.25rem);right:clamp(1rem,4vw,3rem);background:#fff;color:var(--c-encre);padding:.7rem 1.1rem;border-radius:14px;box-shadow:0 10px 30px rgba(38,35,29,.22);align-items:flex-start;gap:2px}
-.avis-badge--carte .avis-badge__etoiles{color:var(--c-ocre)}
+.avis-badge--carte .avis-badge__etoiles{color:var(--c-bois-rose)}
 .avis-badge--carte .avis-badge__note{font-size:1.15rem;font-weight:700;letter-spacing:0;color:var(--c-encre)}
 .avis-badge--carte .avis-badge__source{opacity:1;color:var(--c-encre-doux);font-size:.72rem}
 .btn--tel{display:inline-flex;align-items:center;gap:.5rem}
 .btn--tel svg{width:18px;height:18px}
 
-/* la bande des quatre atouts, sur fond noir chaud : les chiffres en jaune d'ajonc (le bleu s'y lirait mal) */
-.points__chiffre{color:var(--c-ocre)}
+/* la bande des quatre atouts, sur fond noir chaud, posée après « Le domaine » : les chiffres en vert des volets éclairci (le bleu s'y lirait mal) */
+.points__chiffre{color:color-mix(in srgb,#1BB266 58%,#FFFFFF)}
 
 /* deux paragraphes du repli : un peu d'air entre eux */
 .histoire__texte details.repli > p + p{margin-top:var(--e-4,1rem)}
@@ -94,12 +95,24 @@ a.avis-badge{text-decoration:none;color:inherit}
 .credits-activites{margin-top:1.5rem;text-align:center;font-size:.8rem;color:var(--c-encre-doux)}
 .credits-activites a{color:inherit}
 
-/* tous les équipements, par catégories */
-.equip-villa{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:1.5rem}
-.equip-villa__cat h3{font-family:var(--f-titre);font-weight:600;font-size:1.25rem;margin-bottom:.5rem}
-.equip-villa__cat ul{list-style:none;padding:0;margin:0;display:grid;gap:.4rem}
-.equip-villa__cat li{display:flex;gap:.5rem;align-items:flex-start;font-size:.95rem}
-.equip-villa__cat svg{flex:none;width:18px;height:18px;margin-top:.15rem;color:var(--c-bois-rose-fond)}
+/* tous les équipements, gîte par gîte (retour de Tom, 08/12/2026) : trois colonnes sur ordinateur, une pile sur téléphone */
+.equip-gites{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(1rem,2.4vw,1.75rem);align-items:start}
+.equip-gite{background:#fff;border:1px solid var(--bordure-douce);border-radius:16px;overflow:hidden;box-shadow:var(--ombre-carte);display:flex;flex-direction:column}
+.equip-gite__tete{padding:0 0 1rem;border-bottom:1px solid var(--bordure-douce)}
+.equip-gite__tete .placeholder-img{border-radius:0}
+.equip-gite__nom{font-family:var(--f-titre);font-weight:600;font-size:1.5rem;line-height:1.15;margin:.9rem 1.1rem 0}
+.equip-gite__meta{margin:.35rem 1.1rem 0;font-size:.78rem;letter-spacing:.09em;text-transform:uppercase;font-weight:700;color:var(--c-bois-rose-sombre)}
+.equip-gite__resume{margin:.55rem 1.1rem 0;font-size:.92rem;line-height:1.5;color:var(--c-encre-doux)}
+.equip-gite__cat{padding:.95rem 1.1rem 0}
+.equip-gite__cat:last-child{padding-bottom:1.2rem}
+.equip-gite__cat h4,.equip-commun__cat h3{font-family:var(--f-ui);font-weight:700;font-size:.8rem;letter-spacing:.09em;text-transform:uppercase;color:var(--c-bois-rose-sombre);margin:0 0 .45rem}
+.equip-gite__cat ul,.equip-commun__cat ul{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:1fr;gap:.4rem}
+.equip-gite__cat li,.equip-commun__cat li{display:flex;gap:.5rem;align-items:flex-start;font-size:.93rem;line-height:1.45}
+.equip-gite__cat svg,.equip-commun__cat svg{flex:none;width:17px;height:17px;margin-top:.2rem;color:var(--c-bois-rose-fond)}
+.equip-communs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(1rem,2.4vw,1.75rem);margin-top:clamp(1.25rem,3vw,2rem);padding-top:clamp(1.25rem,3vw,2rem);border-top:1px solid var(--bordure-douce)}
+@media (max-width:900px){.equip-gites,.equip-communs{grid-template-columns:1fr}}
+/* le titre des équipements est long : sur mobile il passe à la ligne au lieu de glisser sous la croix */
+#modale-equipements .modale__titre{white-space:normal}
 
 /* l'accès par les grandes villes, dans la carte « Nous trouver » */
 .acces-liste{list-style:none;padding:0;margin:.4rem 0 1rem;display:grid;gap:.35rem;font-size:.92rem;color:var(--c-encre-doux)}
