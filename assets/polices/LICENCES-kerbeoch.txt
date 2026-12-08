@@ -1,0 +1,3 @@
+Polices de la maquette Kerbeoc'h : Fraunces (titres) et Lato (texte).
+Toutes deux publiées sous licence SIL Open Font License 1.1 (usage libre, y compris commercial, hébergement sur son propre serveur autorisé) par leurs auteurs via Google Fonts.
+Fichiers woff2 du sous-ensemble latin, téléchargés le 08/12/2026 depuis fonts.googleapis.com et fonts.gstatic.com.

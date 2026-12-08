@@ -1,0 +1,179 @@
+/* Kerbeoc'h, V1 : habillage du gabarit du site livré de T'Nature (reset, tokens, style et polices copiés tels quels).
+   Trois couleurs prélevées sur ses photos : le bleu de la baie (#2F6AA3, la mer vue du chemin des douaniers),
+   le jaune des ajoncs (#D9AD1B, même photo) et le gravier de ses terrasses (#BCAE96). Neutres : le blanc de la page
+   et un noir chaud (#26231D) pour le texte et le pied. Toutes les nuances claires sont ces couleurs mêlées au blanc.
+   Titres en Fraunces (la police de son nom sur son site), texte en Lato (celle de son texte courant). Chargée en dernier. */
+
+@font-face{font-family:'Fraunces';font-style:normal;font-weight:400 700;font-display:swap;src:url(../assets/polices/fraunces-normal-400.woff2) format('woff2')}
+@font-face{font-family:'Fraunces';font-style:italic;font-weight:400;font-display:swap;src:url(../assets/polices/fraunces-italic-400.woff2) format('woff2')}
+@font-face{font-family:'Lato';font-style:normal;font-weight:400;font-display:swap;src:url(../assets/polices/lato-normal-400.woff2) format('woff2')}
+@font-face{font-family:'Lato';font-style:normal;font-weight:700;font-display:swap;src:url(../assets/polices/lato-normal-700.woff2) format('woff2')}
+
+:root{
+  --c-encre:#26231D;--c-encre-doux:color-mix(in srgb,#26231D 74%,#FFFFFF);--c-blanc:#FFFFFF;
+  --c-ivoire:color-mix(in srgb,#2F6AA3 6%,#FFFFFF);--c-creme:color-mix(in srgb,#2F6AA3 10%,#FFFFFF);
+  --c-sable:color-mix(in srgb,#BCAE96 28%,#FFFFFF);--c-peche:color-mix(in srgb,#BCAE96 38%,#FFFFFF);
+  --c-abricot:color-mix(in srgb,#BCAE96 60%,#FFFFFF);--c-terre:#BCAE96;
+  --c-rose-poudre:color-mix(in srgb,#2F6AA3 14%,#FFFFFF);--c-rose:color-mix(in srgb,#2F6AA3 55%,#FFFFFF);
+  --c-corail:#D9AD1B;--c-framboise:color-mix(in srgb,#2F6AA3 80%,#000000);
+  --c-bois-rose:#2F6AA3;--c-bois-rose-sombre:color-mix(in srgb,#2F6AA3 78%,#000000);--c-bois-rose-fond:#2F6AA3;
+  --c-terre-texte:color-mix(in srgb,#BCAE96 45%,#26231D);
+  --c-mauve:color-mix(in srgb,#2F6AA3 20%,#FFFFFF);--c-ocre:#D9AD1B;
+  --bordure-douce:rgba(188,174,150,.55);
+  --degrade-logo:linear-gradient(100deg,#2F6AA3 0%,color-mix(in srgb,#2F6AA3 45%,#FFFFFF) 55%,#BCAE96 100%);
+  --ombre-carte:0 8px 30px rgba(38,35,29,.08);--ombre-survol:0 16px 44px rgba(38,35,29,.14);--ombre-header:0 2px 18px rgba(38,35,29,.09);
+  --f-titre:'Fraunces',Georgia,serif;
+  --f-ui:'Lato','Helvetica Neue',Arial,sans-serif;
+  --f-corps:'Lato','Segoe UI',Helvetica,Arial,sans-serif;
+  --fs-h1:clamp(2.3rem,4.8vw,4.2rem);
+  --fs-h2:clamp(1.9rem,3.4vw,2.8rem);
+  --lh-titre:1.1;
+  --obt-title-font:'Fraunces',Georgia,serif;
+  --obt-accent:#2F6AA3;--obt-accent-text:#FFFFFF;--obt-bg:#FFFFFF;--obt-text:#26231D;--obt-line:rgba(188,174,150,.55);
+  --h-logo:40px;
+}
+h1,h2,.hero__titre,.modale__titre{font-weight:600;letter-spacing:-.012em}
+h3{font-weight:600}
+body{font-size:1.0625rem}
+
+/* le logo : une longère et ses trois lucarnes, puis le nom */
+.logo__image{width:auto;height:var(--h-logo,40px)}
+.loader__logo .logo__image{height:clamp(56px,9vw,96px);filter:drop-shadow(0 2px 14px rgba(0,0,0,.45))}
+.pied__logo .logo__image{height:44px}
+.encadre-equipe__portrait--embleme{display:grid;place-items:center;width:84px;height:84px;border-radius:50%;background:var(--c-blanc);flex:none}
+.encadre-equipe__portrait--embleme svg{width:52px;height:52px}
+
+/* le téléphone dans l'en-tête */
+.entete__tel{display:inline-flex;align-items:center;gap:.4rem;font-family:var(--f-ui);font-weight:700;font-size:.95rem;text-decoration:none;color:var(--c-encre);white-space:nowrap}
+.entete__tel svg{width:18px;height:18px;color:var(--c-bois-rose-fond)}
+.entete[data-etat="transparent"] .entete__tel,.entete[data-etat="transparent"] .entete__tel svg{color:#fff}
+@media (max-width:1100px){.entete__tel span{display:none}}
+
+/* le héros : le titre en bas à gauche, un voile qui part de la gauche, la note en carte blanche en haut à droite */
+.hero{align-items:end}
+.hero__voile{background:linear-gradient(90deg,rgba(38,35,29,.74) 0%,rgba(38,35,29,.42) 46%,rgba(38,35,29,.04) 100%),linear-gradient(to top,rgba(38,35,29,.5) 0%,rgba(38,35,29,0) 42%)}
+.hero__contenu{justify-items:start;text-align:left;width:100%;padding-block:calc(var(--h-header) + 5rem) clamp(3.2rem,7vw,5.6rem)}
+.hero__titre{max-width:17ch;text-align:left}
+.hero__sous-titre{text-align:left;margin-inline:0;max-width:46ch}
+.hero__ctas{justify-content:flex-start}
+.hero__chevron{left:auto;right:clamp(1rem,4vw,3rem);transform:none;animation:none}
+a.avis-badge{text-decoration:none;color:inherit}
+.avis-badge--carte{position:absolute;z-index:2;top:calc(var(--h-header) + 1.25rem);right:clamp(1rem,4vw,3rem);background:#fff;color:var(--c-encre);padding:.7rem 1.1rem;border-radius:14px;box-shadow:0 10px 30px rgba(38,35,29,.22);align-items:flex-start;gap:2px}
+.avis-badge--carte .avis-badge__etoiles{color:var(--c-ocre)}
+.avis-badge--carte .avis-badge__note{font-size:1.15rem;font-weight:700;letter-spacing:0;color:var(--c-encre)}
+.avis-badge--carte .avis-badge__source{opacity:1;color:var(--c-encre-doux);font-size:.72rem}
+.btn--tel{display:inline-flex;align-items:center;gap:.5rem}
+.btn--tel svg{width:18px;height:18px}
+
+/* la bande des quatre atouts, sur fond noir chaud : les chiffres en jaune d'ajonc (le bleu s'y lirait mal) */
+.points__chiffre{color:var(--c-ocre)}
+
+/* deux paragraphes du repli : un peu d'air entre eux */
+.histoire__texte details.repli > p + p{margin-top:var(--e-4,1rem)}
+
+/* le bouton qui ouvre le panneau, sous les trois gîtes */
+.chambres__appel{text-align:center;max-width:none;margin-top:clamp(1.6rem,4vw,2.6rem)}
+.credits-activites{max-width:none}
+
+/* trois gîtes aux textes courts : on ne réserve plus la place de cinq chambres bavardes */
+.carte-chambre:not(.carte-chambre--phare) .carte-chambre__titre,
+.carte-chambre:not(.carte-chambre--phare) .carte-chambre__meta,
+.carte-chambre:not(.carte-chambre--phare) .carte-chambre__puces{min-height:0}
+
+/* les cartes d'activité : le titre sur deux lignes et l'accroche sur trois, pour que les quatre soient alignées */
+.carte-activite__titre{min-height:2.3em}
+.carte-activite__accroche{min-height:4.8em}
+
+/* le pied de page : une ligne sans lien a la taille des autres */
+.pied__liste li{font-size:var(--fs-petit);color:rgba(250,246,241,.85)}
+
+/* la carte à consentement : le fond bleuté de la page, pas le pêche du gabarit */
+.consentement{background-image:none}
+
+/* crédits des photos libres, sous les activités */
+.credits-activites{margin-top:1.5rem;text-align:center;font-size:.8rem;color:var(--c-encre-doux)}
+.credits-activites a{color:inherit}
+
+/* tous les équipements, par catégories */
+.equip-villa{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:1.5rem}
+.equip-villa__cat h3{font-family:var(--f-titre);font-weight:600;font-size:1.25rem;margin-bottom:.5rem}
+.equip-villa__cat ul{list-style:none;padding:0;margin:0;display:grid;gap:.4rem}
+.equip-villa__cat li{display:flex;gap:.5rem;align-items:flex-start;font-size:.95rem}
+.equip-villa__cat svg{flex:none;width:18px;height:18px;margin-top:.15rem;color:var(--c-bois-rose-fond)}
+
+/* l'accès par les grandes villes, dans la carte « Nous trouver » */
+.acces-liste{list-style:none;padding:0;margin:.4rem 0 1rem;display:grid;gap:.35rem;font-size:.92rem;color:var(--c-encre-doux)}
+.acces-liste b{color:var(--c-encre)}
+
+/* questions fréquentes, après le formulaire */
+.faq-villa{max-width:860px;margin:clamp(2.5rem,6vw,4rem) auto 0}
+.faq-villa h2{text-align:center;margin-bottom:1.2rem}
+.faq-villa__q{background:var(--c-blanc);border:1px solid var(--bordure-douce);border-radius:var(--r-carte);margin-bottom:.75rem}
+.faq-villa__q summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:1rem 1.25rem}
+.faq-villa__q summary::-webkit-details-marker{display:none}
+.faq-villa__q summary h3{font-family:var(--f-titre);font-weight:600;font-size:clamp(1.05rem,1.8vw,1.25rem);margin:0}
+.faq-villa__pm{flex:none;width:34px;height:34px;border-radius:50%;background:var(--c-creme);color:var(--c-bois-rose);display:grid;place-items:center;font-size:1.4rem;line-height:1}
+.faq-villa__pm::before{content:"+"}
+.faq-villa__q[open] .faq-villa__pm::before{content:"\2212"}
+.faq-villa__q p{margin:0;padding:0 1.25rem 1.1rem;color:var(--c-encre-doux)}
+
+/* la page des mentions */
+.page-mentions .entete{position:sticky;background:var(--c-ivoire);box-shadow:var(--ombre-header)}
+.mentions{padding-top:clamp(2rem,6vw,4rem)}
+.mentions__texte{max-width:var(--largeur-texte)}
+.mentions__texte h1{font-family:var(--f-titre);font-weight:600;font-size:var(--fs-h2);margin-bottom:1rem}
+.mentions__texte h2{font-family:var(--f-titre);font-weight:600;font-size:1.4rem;margin:1.6rem 0 .5rem}
+.mentions__texte ul{padding-left:1.2rem}
+.a-completer{background:var(--c-creme);border-left:4px solid var(--c-ocre);padding:.2rem .6rem;border-radius:4px}
+
+/* la barre d'appel fixe sur téléphone */
+.barre-appel{display:none}
+@media (max-width:767px){
+  .barre-appel{display:grid;grid-template-columns:1fr 1fr;gap:8px;position:fixed;z-index:90;left:10px;right:10px;bottom:10px;padding:8px;border-radius:999px;background:rgba(255,255,255,.97);box-shadow:0 10px 30px rgba(38,35,29,.28)}
+  .barre-appel a{display:flex;align-items:center;justify-content:center;gap:8px;padding:12px 10px;border-radius:999px;font-family:var(--f-ui);font-weight:700;font-size:1rem;text-decoration:none;color:var(--c-encre);background:var(--c-sable)}
+  .barre-appel a.reserver{background:var(--c-bois-rose-fond);color:#fff}
+  .barre-appel svg{width:18px;height:18px}
+  .pied{padding-bottom:96px}
+}
+
+/* les pastilles des cartes restent des pilules */
+.carte-chambre__puces{align-content:flex-start;align-items:flex-start}
+
+/* sur téléphone, le héros garde le titre à gauche, la note en haut et les deux boutons empilés */
+@media (max-width:767px){
+  .hero__titre{font-size:clamp(1.8rem,7.6vw,2.3rem);max-width:100%;overflow-wrap:break-word}
+  .hero__contenu{padding-block:calc(var(--h-header) + 5.2rem) 5.4rem}
+  .hero__ctas{flex-wrap:wrap;justify-content:flex-start}
+  .hero__ctas .btn{width:100%;max-width:340px;justify-content:center;white-space:normal}
+  .hero__ctas .btn--tel{display:none}
+  .avis-badge--carte{left:1rem;right:auto;top:calc(var(--h-header) + .9rem);padding:.5rem .8rem}
+  .avis-badge--carte .avis-badge__source{display:block}
+  .hero__chevron{display:none}
+}
+
+/* Hébergements : trois gîtes de même poids, côte à côte sur grand écran */
+@media (min-width:1024px){.chambres__grille{grid-template-columns:repeat(3,1fr)}}
+
+/* Activités : quatre familles, quatre colonnes sur grand écran, deux sur tablette */
+@media (min-width:1100px){.carte-activite{flex:0 1 calc((100% - 3 * var(--gouttiere)) / 4);min-width:0}}
+@media (min-width:561px) and (max-width:1099px){.carte-activite{flex:0 1 calc((100% - var(--gouttiere)) / 2)}}
+
+/* le courriel tient sur sa ligne */
+.carte-contact__valeur[href^="mailto"]{font-size:clamp(.95rem,1.25vw,1.1rem);overflow-wrap:normal;word-break:normal}
+
+/* Activités : ce sont des photos, pas des lavis ; un voile sombre en bas et le texte en blanc */
+.carte-activite__voile{background:linear-gradient(180deg,rgba(38,35,29,.12) 0%,rgba(38,35,29,.34) 40%,rgba(38,35,29,.86) 100%)}
+.carte-activite__embleme,.carte-activite__titre,.carte-activite__accroche,.carte-activite__compte,
+.carte-activite__pied .lien-fleche,.carte-activite:hover .carte-activite__pied .lien-fleche{color:#fff}
+.carte-activite__titre{font-family:var(--f-titre);font-weight:600;font-size:clamp(1.4rem,2vw,1.7rem)}
+
+/* la visionneuse de la galerie : les photos d'intérieur font 600 px, elles ne s'agrandissent pas au-delà */
+.modale--lightbox .carrousel__vue{display:flex;align-items:center;justify-content:center}
+.modale--lightbox .carrousel__vue .placeholder-img{margin-inline:auto;width:100%}
+
+/* le menu du téléphone : un fond plein, sinon ses mots se mêlent au titre et aux boutons */
+.nav-mobile{background:var(--c-blanc)}
+
+/* la signature des hôtes sous leur mot d'accueil, et le champ facultatif du formulaire */
+.histoire__signature{font-family:var(--f-titre);font-style:italic;font-size:1.15rem;color:var(--accent-fonce)}
+.champ__label .facultatif{font-weight:400;color:var(--texte-doux)}
