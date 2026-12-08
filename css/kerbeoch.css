@@ -67,7 +67,11 @@ a.avis-badge{text-decoration:none;color:inherit}
 .btn--tel svg{width:18px;height:18px}
 
 /* la bande des quatre atouts, sur fond noir chaud, posée après « Le domaine » : les chiffres en vert des volets éclairci (le bleu s'y lirait mal) */
-.points__chiffre{color:color-mix(in srgb,#1BB266 58%,#FFFFFF)}
+.points{background:var(--c-sable);color:var(--texte)}
+.points__item{border-left-color:rgba(38,35,29,.14)}
+.points__icone{color:var(--c-bois-rose)}
+.points__chiffre{color:var(--c-bois-rose)}
+.points__libelle{color:rgba(38,35,29,.78)}
 
 /* deux paragraphes du repli : un peu d'air entre eux */
 .histoire__texte details.repli > p + p{margin-top:var(--e-4,1rem)}
